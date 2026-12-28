@@ -39,10 +39,13 @@ export const MEDIOS = [
 // Palabras para clasificar y puntuar (filtro del plan editorial)
 export const CLAVES = {
   huelgas: ['huelga', 'paro', 'sindicato', 'negociación colectiva', 'federación', 'piquete', 'movilización'],
-  despidos: ['despid', 'desvincul', 'cierre', 'cierra', 'quiebra', 'recorte'],
+  despidos: ['despid', 'desvincul', 'cierre de planta', 'cierre de faena', 'cierra su planta', 'cierra sus puertas', 'cierre de la planta', 'quiebra', 'recorte de personal', 'reducción de personal', 'cesantes', 'pierden su empleo'],
   leyes: ['reforma laboral', '40 horas', 'código del trabajo', 'proyecto de ley', 'contrato por horas', 'dirección del trabajo', 'ministro del trabajo', 'ministra del trabajo', 'schalper', 'senado', 'cámara'],
-  pensiones: ['afp', 'pensión', 'pensiones', 'pgu', 'previsional', 'jubil'],
-  bolsillo: ['desempleo', 'desocupación', 'sueldo', 'salario', 'remunera', 'ipc', 'inflación', 'precio', 'ine'],
-  accidentes: ['accidente', 'muere', 'murió', 'fallece', 'seguridad laboral', 'suseso'],
+  pensiones: ['afp', 'afps', 'pensión', 'pensiones', 'pgu', 'previsional', 'jubil'],
+  bolsillo: ['desempleo', 'desocupa', 'sueldo', 'salario', 'remunera', 'ipc', 'inflación', 'alza de precios', 'costo de la vida', 'ine'],
+  accidentes: ['accidente laboral', 'accidente del trabajo', 'accidente en faena', 'trabajador muere', 'muere trabajador', 'murió un trabajador', 'trabajador murió', 'trabajador fallece', 'fallece trabajador', 'trabajadora muere', 'seguridad laboral', 'suseso', 'mutual de seguridad'],
   kast: ['kast', 'schalper', 'gobierno', 'ministro', 'ministra', 'quiroz', 'la moneda'],
 };
+
+// Medios que Google mete pero no son chilenos o no sirven. Agrega nombres aquí (tal como aparecen en la app).
+export const EXCLUIR_MEDIOS = ['Proceso Digital', 'Dosya Haber', 'La Prensa de Honduras', 'El Heraldo', 'Infobae', 'Swissinfo', 'SWI swissinfo.ch'];

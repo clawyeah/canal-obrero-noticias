@@ -1,7 +1,7 @@
 // Junta las noticias laborales de los feeds, las agrupa, las puntúa y escribe docs/noticias.json.
 // Uso: node scripts/actualizar.mjs   (GitHub Actions lo corre cada 30 minutos)
 import { readFile, writeFile } from 'node:fs/promises';
-import { TEMAS, MEDIOS, CLAVES } from './fuentes.mjs';
+import { TEMAS, MEDIOS, CLAVES, EXCLUIR_MEDIOS } from './fuentes.mjs';
 
 const SALIDA = new URL('../docs/noticias.json', import.meta.url);
 const DIAS = 7;
@@ -24,6 +24,7 @@ export function parsear(xml, fuente) {
     let medio = tag(x, 'source');
     // Google Noticias: "Titular - Medio"
     if (medio && titulo.endsWith(' - ' + medio)) titulo = titulo.slice(0, -(medio.length + 3));
+    medio = medio.replace(/^[\s\-–|]+/, '').trim();
     if (!medio) medio = fuente.nombre;
     const fecha = new Date(tag(x, 'pubDate') || tag(x, 'dc:date') || Date.now());
     const link = tag(x, 'link');
@@ -40,7 +41,11 @@ const parecido = (a, b) => { let c = 0; for (const w of a) if (b.has(w)) c++; re
 
 export function temasDe(texto) {
   const t = norm(texto);
-  return Object.entries(CLAVES).filter(([, ps]) => ps.some(p => t.includes(norm(p)))).map(([k]) => k);
+  return Object.entries(CLAVES).filter(([, ps]) => ps.some(p => {
+    const q = norm(p).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    // palabras cortas (afp, ine, ipc, pgu) tienen que ir solas; las largas sirven como comienzo de palabra
+    return new RegExp(`(^|[^a-z0-9ñ])${q}${p.length <= 4 ? '($|[^a-z0-9ñ])' : ''}`).test(t);
+  })).map(([k]) => k);
 }
 
 // Filtro del plan editorial, aproximado: pega/bolsillo, cara+frase, cifra, actualidad, cobertura
@@ -94,11 +99,13 @@ async function main() {
   let previas = [];
   try { previas = JSON.parse(await readFile(SALIDA, 'utf8')).noticias || []; } catch {}
 
-  const nuevas = res.flatMap(({ f, items }) => items.map(n => ({ ...n, fuentes: [f.id] })));
+  const nuevas0 = res.flatMap(({ f, items }) => items.map(n => ({ ...n, fuentes: [f.id] })));
+  const nuevas = nuevas0.map(n => ({ ...n, medio: n.medio.replace(/^[\s\-–|]+/, '') }));
   const limite = Date.now() - DIAS * 864e5;
-  const todas = [...nuevas, ...previas].filter(n => new Date(n.fecha) >= limite && new Date(n.fecha) <= Date.now() + 36e5);
+  const fuera = new Set(EXCLUIR_MEDIOS.map(norm));
+  const todas = [...nuevas, ...previas].map(n => ({ ...n, medio: n.medio.replace(/^[\s\-–|]+/, '') })).filter(n => !fuera.has(norm(n.medio)) && new Date(n.fecha) >= limite && new Date(n.fecha) <= Date.now() + 36e5);
   const noticias = agrupar(todas).map(n => {
-    const temas = [...new Set([...temasDe(n.titulo + ' ' + (n.resumen || '')), ...(n.fuentes || []).filter(x => CLAVES[x])])];
+    const temas = temasDe(n.titulo + ' ' + (n.resumen || ''));
     const out = { ...n, temas };
     out.puntaje = puntuar(out);
     return out;
