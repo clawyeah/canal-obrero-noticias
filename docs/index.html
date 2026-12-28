@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Canal Obrero · Noticias</title>
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Noticias del mundo del trabajo en Chile, de todos los medios, en un solo lugar.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+@font-face{font-family:'Alfa Slab One';src:url(fonts/alfa.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Archivo Black';src:url(fonts/archivo.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Oswald';src:url(fonts/oswald.woff2) format('woff2');font-weight:200 700;font-display:swap}
+:root{--negro:#000;--rojo:#E30613;--rojo-osc:#9E0710;--papel:#EAE2CF;--crema:#F7F2E6;--amarillo:#FFE600;--gris:#6b655a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--negro);color:var(--crema);font-family:'Oswald',system-ui,sans-serif;font-size:17px}
+button,input,select{font:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--papel);color:var(--negro);border-bottom:6px solid var(--rojo);padding:calc(env(safe-area-inset-top) + 6px) 14px 6px}
+.cab{display:flex;align-items:center;gap:10px}
+.marca{font-family:'Archivo Black';font-size:26px;line-height:1;transform:rotate(-3deg);letter-spacing:-.5px;margin:2px 0}
+.marca b{color:var(--rojo);font-weight:normal}
+.sub{font-family:'Archivo Black';font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+.cab img{width:46px;height:46px;margin-left:auto}
+.act{display:flex;align-items:center;gap:8px;font-size:13px;color:#333;margin-top:2px}
+.act button{margin-left:auto;background:var(--negro);color:var(--crema);border:0;border-radius:99px;padding:4px 12px;font-family:'Archivo Black';font-size:12px}
+nav.tabs{display:flex;background:var(--negro);position:sticky;top:var(--hcab,92px);z-index:4}
+nav.tabs button{flex:1;background:none;border:0;color:var(--papel);padding:11px 4px;font-family:'Archivo Black';font-size:14px;text-transform:uppercase;border-bottom:4px solid transparent}
+nav.tabs button.on{color:#fff;border-color:var(--rojo)}
+nav.tabs .cnt:empty{display:none}
+nav.tabs .cnt{background:var(--rojo);color:#fff;border-radius:99px;padding:0 6px;font-size:11px;margin-left:3px}
+.filtros{padding:10px 12px 4px;display:flex;flex-direction:column;gap:8px}
+.buscar{display:flex;gap:8px}
+.buscar input{flex:1;min-width:0;background:#1b1b1b;border:2px solid #333;color:#fff;border-radius:10px;padding:9px 12px}
+.buscar select{background:#1b1b1b;border:2px solid #333;color:#fff;border-radius:10px;padding:0 8px;max-width:42%}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;background:#1b1b1b;color:var(--papel);border:2px solid #333;border-radius:99px;padding:5px 12px;font-size:14px;white-space:nowrap}
+.chip.on{background:var(--rojo);border-color:var(--rojo);color:#fff}
+main{padding:6px 12px 90px}
+.dia{font-family:'Archivo Black';color:var(--rojo);font-size:13px;text-transform:uppercase;letter-spacing:1px;margin:16px 2px 6px}
+.card{background:var(--crema);color:var(--negro);border-radius:6px;padding:12px 13px 10px;margin:10px 0;box-shadow:4px 4px 0 var(--rojo-osc);position:relative}
+.card.leida{opacity:.55}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--gris);margin-bottom:5px}
+.meta .medio{font-family:'Archivo Black';color:var(--negro);font-size:12px;text-transform:uppercase}
+.nueva{background:var(--amarillo);border:2px solid var(--negro);font-family:'Archivo Black';font-size:10px;padding:0 5px;color:var(--negro)}
+.pts{margin-left:auto;font-family:'Alfa Slab One';font-size:15px;color:var(--gris)}
+.pts.alto{color:#fff;background:var(--rojo);padding:1px 8px;border-radius:4px;transform:rotate(-2deg)}
+.pts.medio{color:var(--rojo)}
+.card h2{font-family:'Archivo Black';font-weight:normal;font-size:18px;line-height:1.18;margin:0 0 6px}
+.card h2 a{color:inherit;text-decoration:none}
+.res{font-size:15px;line-height:1.3;margin:0 0 6px;color:#333}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.tag{font-size:11px;font-family:'Archivo Black';text-transform:uppercase;background:var(--negro);color:var(--crema);padding:1px 6px;border-radius:3px}
+.tag.kast{background:var(--rojo);color:#fff}
+.otros{font-size:14px;margin:4px 0 6px}
+.otros summary{cursor:pointer;color:var(--rojo-osc);font-family:'Archivo Black';font-size:12px;text-transform:uppercase}
+.otros a{display:block;color:var(--negro);padding:3px 0}
+.acc{display:flex;gap:6px;border-top:2px dashed #cfc6b2;padding-top:8px}
+.acc button,.acc a{flex:1;text-align:center;background:var(--negro);color:var(--crema);border:0;border-radius:99px;padding:7px 4px;font-family:'Archivo Black';font-size:12px;text-decoration:none;text-transform:uppercase}
+.acc .guardar.on{background:var(--rojo);color:#fff}
+.vacio{color:var(--papel);text-align:center;padding:40px 10px;font-size:16px;line-height:1.4}
+.mesa{background:var(--papel);color:var(--negro);border-radius:6px;padding:10px 12px;margin:8px 0;font-size:15px;line-height:1.35}
+.mesa button{background:var(--rojo);color:#fff;border:0;border-radius:99px;padding:6px 14px;font-family:'Archivo Black';font-size:12px;margin-top:6px}
+details.estado{margin:26px 0 0;color:var(--papel);font-size:14px}
+details.estado summary{font-family:'Archivo Black';font-size:12px;text-transform:uppercase;cursor:pointer}
+details.estado li.mal{color:#ff8a8a}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--amarillo);color:var(--negro);border:3px solid var(--negro);font-family:'Archivo Black';font-size:13px;padding:8px 14px;box-shadow:4px 4px 0 var(--negro);opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.instalar{display:none;margin:8px 12px 0;background:var(--rojo);color:#fff;border-radius:6px;padding:10px 12px;font-size:15px}
+.instalar button{background:#fff;color:var(--rojo);border:0;border-radius:99px;padding:5px 12px;font-family:'Archivo Black';font-size:12px;margin-left:8px}
+</style>
+</head>
+<body>
+<header id="cab">
+  <div class="cab">
+    <div>
+      <div class="marca">CANAL <b>OBRERO</b></div>
+      <div class="sub">Noticias del trabajo · Chile</div>
+    </div>
+    <img src="logo.png" alt="">
+  </div>
+  <div class="act"><span id="act">Cargando…</span><button id="recargar">↻ Actualizar</button></div>
+</header>
+<nav class="tabs">
+  <button data-vista="post" class="on">Para post</button>
+  <button data-vista="ultimas">Últimas</button>
+  <button data-vista="mesa">Mesa <span class="cnt" id="nmesa"></span></button>
+</nav>
+<div class="instalar" id="instalar">Instala la app en tu celu<button id="btn-instalar">Instalar</button></div>
+<div class="filtros">
+  <div class="buscar">
+    <input id="q" type="search" placeholder="Buscar: Walmart, AFP, Schalper…" enterkeyhint="search">
+    <select id="medio"><option value="">Todos los medios</option></select>
+  </div>
+  <div class="chips" id="chips"></div>
+</div>
+<main id="lista"></main>
+<div class="toast" id="toast"></div>
+<script>
+const TEMAS={todos:'Todos',huelgas:'Huelgas',despidos:'Despidos',leyes:'Leyes',pensiones:'AFP',bolsillo:'Bolsillo',accidentes:'Accidentes',kast:'Kast',alternativos:'Medios alternativos'};
+const ALTERNATIVOS=['el siglo','nuevo mundo','ciper','el desconcierto','universidad de chile','u. de chile','el ciudadano','resumen','interferencia','el mostrador'];
+const $=s=>document.querySelector(s);
+const guardar=(k,v)=>localStorage.setItem('co-'+k,JSON.stringify(v));
+const leer=(k,d)=>{try{return JSON.parse(localStorage.getItem('co-'+k))??d}catch{return d}};
+let datos={noticias:[],estado:[]};
+let st={vista:'post',tema:'todos',q:'',medio:''};
+let mesa=leer('mesa',{}), leidas=new Set(leer('leidas',[]));
+const ultimaVisita=leer('visita',0);
+const clave=n=>n.link;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const esAlt=n=>[n.medio,...(n.otros||[]).map(o=>o.medio)].some(m=>ALTERNATIVOS.some(a=>norm(m).includes(a)));
+function hace(f){const m=Math.round((Date.now()-new Date(f))/6e4);if(m<1)return'recién';if(m<60)return`hace ${m} min`;const h=Math.round(m/60);if(h<24)return`hace ${h} h`;const d=Math.round(h/24);return`hace ${d} día${d>1?'s':''}`}
+function diaDe(f){const d=new Date(f),h=new Date();const a=new Date(h.getFullYear(),h.getMonth(),h.getDate());const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());const dd=(a-x)/864e5;if(dd===0)return'Hoy';if(dd===1)return'Ayer';return d.toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long'})}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+
+async function cargar(manual){
+  $('#act').textContent='Actualizando…';
+  try{
+    const r=await fetch('noticias.json?t='+Date.now(),{cache:'no-store'});
+    datos=await r.json();
+    if(manual)toast('Listo');
+  }catch(e){ if(manual)toast('Sin conexión: muestro lo guardado'); }
+  pintarMedios(); pintar();
+  $('#act').textContent=datos.actualizado?`Actualizado ${hace(datos.actualizado)} · ${datos.noticias.length} noticias`:'Aún no hay noticias. Vuelve en unos minutos.';
+}
+function pintarMedios(){
+  const cuenta={};for(const n of datos.noticias){cuenta[n.medio]=(cuenta[n.medio]||0)+1}
+  const sel=$('#medio'),v=sel.value;
+  sel.innerHTML='<option value="">Todos los medios</option>'+Object.entries(cuenta).sort((a,b)=>b[1]-a[1]).map(([m,c])=>`<option value="${esc(m)}">${esc(m)} (${c})</option>`).join('');
+  sel.value=v;
+}
+function pintarChips(){
+  $('#chips').innerHTML=Object.entries(TEMAS).map(([k,v])=>`<button class="chip ${st.tema===k?'on':''}" data-tema="${k}">${v}</button>`).join('');
+}
+function filtrar(){
+  let l=st.vista==='mesa'?Object.values(mesa):datos.noticias;
+  if(st.tema==='alternativos')l=l.filter(esAlt);else if(st.tema!=='todos')l=l.filter(n=>(n.temas||[]).includes(st.tema));
+  if(st.medio)l=l.filter(n=>n.medio===st.medio||(n.otros||[]).some(o=>o.medio===st.medio));
+  if(st.q){const q=norm(st.q);l=l.filter(n=>norm(n.titulo+' '+(n.resumen||'')+' '+n.medio).includes(q))}
+  l=[...l];
+  if(st.vista==='post'){const lim=Date.now()-48*36e5;l=l.filter(n=>new Date(n.fecha)>=lim).sort((a,b)=>b.puntaje-a.puntaje||b.fecha.localeCompare(a.fecha))}
+  else l.sort((a,b)=>b.fecha.localeCompare(a.fecha));
+  return l;
+}
+function tarjeta(n){
+  const k=clave(n),g=!!mesa[k];
+  const nivel=n.puntaje>=7?'alto':n.puntaje>=4?'medio':'';
+  const nueva=new Date(n.fecha).getTime()>ultimaVisita&&ultimaVisita>0&&!leidas.has(k);
+  const otros=(n.otros||[]);
+  return `<article class="card ${leidas.has(k)?'leida':''}" data-k="${esc(k)}">
+    <div class="meta"><span class="medio">${esc(n.medio)}</span><span>${hace(n.fecha)}</span>${nueva?'<span class="nueva">NUEVA</span>':''}<span class="pts ${nivel}" title="Puntaje para post (0–10)">${n.puntaje??''}</span></div>
+    <h2><a href="${esc(n.link)}" target="_blank" rel="noopener" data-abrir>${esc(n.titulo)}</a></h2>
+    ${n.resumen?`<p class="res">${esc(n.resumen)}</p>`:''}
+    ${(n.temas||[]).length?`<div class="tags">${n.temas.map(t=>`<span class="tag ${t}">${TEMAS[t]||t}</span>`).join('')}</div>`:''}
+    ${otros.length?`<details class="otros"><summary>También en ${otros.length} medio${otros.length>1?'s':''} más</summary>${otros.map(o=>`<a href="${esc(o.link)}" target="_blank" rel="noopener">→ ${esc(o.medio)}</a>`).join('')}</details>`:''}
+    <div class="acc"><a href="${esc(n.link)}" target="_blank" rel="noopener" data-abrir>Leer</a><button class="guardar ${g?'on':''}" data-guardar>${g?'★ En la mesa':'☆ A la mesa'}</button><button data-compartir>Compartir</button></div>
+  </article>`;
+}
+function pintar(){
+  pintarChips();
+  const n=Object.keys(mesa).length;$('#nmesa').textContent=n||'';
+  const l=filtrar();let h='';
+  if(st.vista==='mesa'){
+    h+=`<div class="mesa">Las noticias que guardes quedan aquí, en este celular, para decidir qué se publica.${n?`<br><button id="copiar-mesa">Copiar todas para la planilla</button> <button id="vaciar-mesa" style="background:#000">Vaciar</button>`:''}</div>`;
+  }
+  if(!l.length)h+=`<div class="vacio">${st.vista==='mesa'&&!n?'Todavía no guardas noticias. Toca ☆ A la mesa en una noticia.':'No hay noticias con estos filtros.'}</div>`;
+  let dia='';
+  for(const x of l){
+    if(st.vista!=='post'){const d=diaDe(x.fecha);if(d!==dia){dia=d;h+=`<div class="dia">${d}</div>`}}
+    h+=tarjeta(x);
+  }
+  if(st.vista!=='mesa'&&datos.estado?.length){
+    const malas=datos.estado.filter(e=>e.error||!e.n);
+    h+=`<details class="estado"><summary>Estado de las fuentes (${datos.estado.length-malas.length}/${datos.estado.length} OK)</summary><ul>${datos.estado.map(e=>`<li class="${e.error?'mal':''}">${esc(e.nombre)}: ${e.error?'error ('+esc(e.error)+')':e.n+' noticias'}</li>`).join('')}</ul></details>`;
+  }
+  $('#lista').innerHTML=h;
+}
+const buscarN=k=>datos.noticias.find(n=>clave(n)===k)||mesa[k];
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('[data-vista],[data-tema],[data-abrir],[data-guardar],[data-compartir],#copiar-mesa,#vaciar-mesa,#recargar,#btn-instalar');if(!t)return;
+  const card=t.closest('.card'),k=card?.dataset.k;
+  if(t.dataset.vista){st.vista=t.dataset.vista;document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b===t));pintar();scrollTo(0,0)}
+  else if(t.dataset.tema){st.tema=t.dataset.tema;pintar()}
+  else if(t.hasAttribute('data-abrir')){leidas.add(k);guardar('leidas',[...leidas].slice(-1500));setTimeout(()=>card.classList.add('leida'),300)}
+  else if(t.hasAttribute('data-guardar')){if(mesa[k]){delete mesa[k];toast('Quitada de la mesa')}else{mesa[k]=buscarN(k);toast('Guardada en la mesa')}guardar('mesa',mesa);pintar()}
+  else if(t.hasAttribute('data-compartir')){const n=buscarN(k);const txt=`${n.titulo} (${n.medio})`;if(navigator.share){try{await navigator.share({title:n.titulo,text:txt,url:n.link})}catch{}}else{await navigator.clipboard.writeText(txt+'\n'+n.link);toast('Copiado')}}
+  else if(t.id==='copiar-mesa'){const filas=Object.values(mesa).sort((a,b)=>b.fecha.localeCompare(a.fecha)).map(n=>[new Date(n.fecha).toLocaleDateString('es-CL'),n.titulo,n.medio,n.link,(n.temas||[]).map(x=>TEMAS[x]).join(', '),n.puntaje].join('\t'));await navigator.clipboard.writeText(filas.join('\n'));toast(`${filas.length} copiadas: pégalas en la planilla`)}
+  else if(t.id==='vaciar-mesa'){if(confirm('¿Vaciar la mesa?')){mesa={};guardar('mesa',mesa);pintar()}}
+  else if(t.id==='recargar')cargar(true);
+  else if(t.id==='btn-instalar'&&window._pi){window._pi.prompt();window._pi=null;$('#instalar').style.display='none'}
+});
+$('#q').addEventListener('input',e=>{st.q=e.target.value.trim();pintar()});
+$('#medio').addEventListener('change',e=>{st.medio=e.target.value;pintar()});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();window._pi=e;$('#instalar').style.display='block'});
+addEventListener('pagehide',()=>guardar('visita',Date.now()));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')guardar('visita',Date.now());else cargar()});
+new ResizeObserver(()=>document.documentElement.style.setProperty('--hcab',$('#cab').offsetHeight+'px')).observe($('#cab'));
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+cargar();
+setInterval(()=>{if(document.visibilityState==='visible')cargar()},5*60e3);
+</script>
+</body>
+</html>
